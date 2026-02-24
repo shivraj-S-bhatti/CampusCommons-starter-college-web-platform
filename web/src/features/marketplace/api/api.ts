@@ -42,6 +42,7 @@ export interface CampusConfig {
   allowedEmailDomains: string[]
   brandColor: string
   supportEmail: string
+  devBypassActive?: boolean
 }
 
 export interface MeUser {

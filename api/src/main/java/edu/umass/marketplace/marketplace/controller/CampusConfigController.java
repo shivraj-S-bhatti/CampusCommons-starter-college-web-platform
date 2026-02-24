@@ -25,6 +25,15 @@ public class CampusConfigController {
     @Value("${app.support-email:support@example.edu}")
     private String supportEmail;
 
+    @Value("${app.auth.allow-dev-bypass:true}")
+    private boolean allowDevBypass;
+
+    @Value("${GOOGLE_CLIENT_ID:}")
+    private String googleClientId;
+
+    @Value("${GOOGLE_CLIENT_SECRET:}")
+    private String googleClientSecret;
+
     @GetMapping("/config")
     public Map<String, Object> getConfig() {
         List<String> domains = Arrays.stream(allowedDomains.split(","))
@@ -32,11 +41,16 @@ public class CampusConfigController {
             .filter(v -> !v.isEmpty())
             .toList();
 
+        boolean devBypassActive = allowDevBypass
+            && (googleClientId == null || googleClientId.isBlank())
+            && (googleClientSecret == null || googleClientSecret.isBlank());
+
         return Map.of(
             "campusName", campusName,
             "allowedEmailDomains", domains,
             "brandColor", brandColor,
-            "supportEmail", supportEmail
+            "supportEmail", supportEmail,
+            "devBypassActive", devBypassActive
         );
     }
 }

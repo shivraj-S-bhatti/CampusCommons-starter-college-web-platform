@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { apiClient } from '@/features/marketplace/api/api'
 
 interface User {
   id: string
@@ -12,6 +13,8 @@ interface UserContextType {
   setUser: (user: User | null) => void
   logout: () => void
   isAuthenticated: boolean
+  isLoading: boolean
+  devBypassActive: boolean
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined)
@@ -28,8 +31,10 @@ export function UserProvider({ children }: { children: ReactNode }) {
       pictureUrl: localStorage.getItem('userPictureUrl') || undefined,
     }
   })
+  const [isLoading, setIsLoading] = useState(true)
+  const [devBypassActive, setDevBypassActive] = useState(false)
 
-  const setUser = (next: User | null) => {
+  const setUser = useCallback((next: User | null) => {
     if (next) {
       localStorage.setItem('userId', next.id)
       localStorage.setItem('userName', next.name)
@@ -42,15 +47,62 @@ export function UserProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem('userPictureUrl')
     }
     setUserState(next)
-  }
+  }, [])
 
-  const logout = () => {
+  useEffect(() => {
+    let active = true
+
+    const bootstrapUser = async () => {
+      try {
+        const config = await apiClient.getCampusConfig()
+        if (active) setDevBypassActive(Boolean(config.devBypassActive))
+      } catch {
+        // keep defaults when API is unavailable
+      }
+
+      try {
+        const me = await apiClient.getMe()
+        if (!active) return
+        setUser({
+          id: me.id,
+          email: me.email,
+          name: me.name || '',
+          pictureUrl: me.pictureUrl || undefined,
+        })
+      } catch {
+        if (!active) return
+        const token = localStorage.getItem('token')
+        if (token) {
+          localStorage.removeItem('token')
+          setUser(null)
+        }
+      } finally {
+        if (active) setIsLoading(false)
+      }
+    }
+
+    bootstrapUser()
+    return () => {
+      active = false
+    }
+  }, [setUser])
+
+  const logout = useCallback(() => {
     localStorage.removeItem('token')
     setUser(null)
-  }
+  }, [setUser])
 
   return (
-    <UserContext.Provider value={{ user, setUser, logout, isAuthenticated: user !== null }}>
+    <UserContext.Provider
+      value={{
+        user,
+        setUser,
+        logout,
+        isAuthenticated: user !== null,
+        isLoading,
+        devBypassActive,
+      }}
+    >
       {children}
     </UserContext.Provider>
   )

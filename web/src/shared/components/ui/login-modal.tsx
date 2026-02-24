@@ -2,9 +2,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Button } from './button'
 import { Mail } from 'lucide-react'
 import { useLoginModal } from '@/shared/contexts/LoginModalContext'
+import { useUser } from '@/shared/contexts/UserContext'
 
 export function LoginModal() {
   const { isOpen, closeLoginModal } = useLoginModal()
+  const { devBypassActive } = useUser()
 
   const handleGoogleLogin = () => {
     const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
@@ -21,11 +23,21 @@ export function LoginModal() {
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 pt-2">
-          <Button onClick={handleGoogleLogin} className="w-full" size="lg">
-            <Mail className="h-4 w-4 mr-2" />
-            Continue with Google
-          </Button>
-          <p className="text-center text-xs text-muted-foreground">Configured via ALLOWED_EMAIL_DOMAINS on the API.</p>
+          {devBypassActive ? (
+            <p className="text-center text-sm text-muted-foreground">
+              Dev mode is active because Google keys are not configured. Auth is bypassed for local testing.
+            </p>
+          ) : (
+            <>
+              <Button onClick={handleGoogleLogin} className="w-full" size="lg">
+                <Mail className="h-4 w-4 mr-2" />
+                Continue with Google
+              </Button>
+              <p className="text-center text-xs text-muted-foreground">
+                Configured via ALLOWED_EMAIL_DOMAINS on the API.
+              </p>
+            </>
+          )}
         </div>
       </DialogContent>
     </Dialog>

@@ -15,7 +15,7 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation()
   const navigate = useNavigate()
-  const { user, logout } = useUser()
+  const { user, logout, devBypassActive } = useUser()
   const { theme, toggleTheme } = useTheme()
   const { openLoginModal } = useLoginModal()
   const [campusName, setCampusName] = useState('CampusCommons')
@@ -75,6 +75,8 @@ export default function Layout({ children }: LayoutProps) {
                   Logout
                 </Button>
               </>
+            ) : devBypassActive ? (
+              <span className="text-xs rounded border border-border px-2 py-1 text-muted-foreground">Dev Mode</span>
             ) : (
               <Button variant="default" size="sm" onClick={openLoginModal}>
                 <LogIn className="h-4 w-4 mr-1" />

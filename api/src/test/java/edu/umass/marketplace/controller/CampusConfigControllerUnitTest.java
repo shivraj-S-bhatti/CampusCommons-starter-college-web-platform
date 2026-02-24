@@ -18,6 +18,9 @@ class CampusConfigControllerUnitTest {
         ReflectionTestUtils.setField(controller, "allowedDomains", "umass.edu,example.edu");
         ReflectionTestUtils.setField(controller, "brandColor", "#ac312e");
         ReflectionTestUtils.setField(controller, "supportEmail", "support@example.edu");
+        ReflectionTestUtils.setField(controller, "allowDevBypass", true);
+        ReflectionTestUtils.setField(controller, "googleClientId", "");
+        ReflectionTestUtils.setField(controller, "googleClientSecret", "");
 
         Map<String, Object> config = controller.getConfig();
 
@@ -25,5 +28,6 @@ class CampusConfigControllerUnitTest {
         assertThat(config.get("allowedEmailDomains")).isEqualTo(List.of("umass.edu", "example.edu"));
         assertThat(config.get("brandColor")).isEqualTo("#ac312e");
         assertThat(config.get("supportEmail")).isEqualTo("support@example.edu");
+        assertThat(config.get("devBypassActive")).isEqualTo(true);
     }
 }

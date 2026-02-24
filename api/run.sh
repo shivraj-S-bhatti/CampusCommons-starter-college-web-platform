@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Run the API with env vars from .env (so GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are set).
+# Run the API with optional env vars from .env.
+# If GOOGLE keys are omitted, local no-key dev mode auto-enables (ALLOW_DEV_BYPASS=true).
 # Usage: ./run.sh   (from api/ directory)
 set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,4 +10,9 @@ if [ -f .env ]; then
   source .env
   set +a
 fi
+
+if [ -z "${SPRING_PROFILES_ACTIVE:-}" ]; then
+  export SPRING_PROFILES_ACTIVE=h2
+fi
+
 exec mvn spring-boot:run

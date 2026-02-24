@@ -26,6 +26,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
     private final UserRepository userRepository;
+    private final DevAuthSupport devAuthSupport;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -44,6 +45,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(auth);
                 }
+            }
+
+            if (SecurityContextHolder.getContext().getAuthentication() == null && devAuthSupport.isDevBypassActive()) {
+                UserPrincipal devPrincipal = devAuthSupport.getOrCreateDevPrincipal();
+                UsernamePasswordAuthenticationToken devAuth =
+                    new UsernamePasswordAuthenticationToken(devPrincipal, null, devPrincipal.getAuthorities());
+                devAuth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                SecurityContextHolder.getContext().setAuthentication(devAuth);
             }
         } catch (Exception ex) {
             log.debug("Failed to set user authentication from JWT", ex);

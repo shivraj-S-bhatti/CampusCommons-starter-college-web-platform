@@ -8,12 +8,20 @@ interface ProtectedRouteProps {
 }
 
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const { isAuthenticated } = useUser()
+  const { isAuthenticated, isLoading, devBypassActive } = useUser()
   const { openLoginModal } = useLoginModal()
 
   useEffect(() => {
-    if (!isAuthenticated) openLoginModal()
-  }, [isAuthenticated, openLoginModal])
+    if (!isLoading && !isAuthenticated && !devBypassActive) openLoginModal()
+  }, [devBypassActive, isAuthenticated, isLoading, openLoginModal])
+
+  if (isLoading) {
+    return <div className="p-4 text-sm text-muted-foreground">Loading session...</div>
+  }
+
+  if (devBypassActive) {
+    return <>{children}</>
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/" replace />

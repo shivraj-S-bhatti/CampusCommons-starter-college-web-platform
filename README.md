@@ -35,19 +35,23 @@ CampusCommons is a fork-first starter app for college students to own and ship a
 
 ## Quickstart (local)
 1. Install prerequisites: Java 21+, Node 18+, Docker.
-2. Frontend:
+2. Optional: leave `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` unset for local no-key dev mode.
+   In that mode, auth is auto-bypassed and a local dev user is injected so all routes and CRUD can be tested.
+3. Frontend:
 ```bash
 cd web
 npm install
 npm run dev
 ```
-3. API:
+4. API:
 ```bash
 cd api
 mvn -q -DskipTests compile
 ./run.sh
 ```
-4. Open [http://localhost:5173](http://localhost:5173).
+`./run.sh` defaults to `SPRING_PROFILES_ACTIVE=h2` when not set, so no local Postgres is required for quick testing.
+
+5. Open [http://localhost:5173](http://localhost:5173).
 
 ## Environment contract
 Required keys are documented in [deploy/env.prod.example](deploy/env.prod.example). Core keys:
@@ -61,6 +65,11 @@ Required keys are documented in [deploy/env.prod.example](deploy/env.prod.exampl
 - `AWS_S3_BUCKET_NAME`
 - `AWS_ACCESS_KEY_ID`
 - `AWS_SECRET_ACCESS_KEY`
+
+Local dev extras:
+- `ALLOW_DEV_BYPASS` (default `true` in non-prod when Google keys are missing)
+- `DEV_USER_EMAIL` (default `dev@campuscommons.local`)
+- `DEV_USER_NAME` (default `CampusCommons Dev User`)
 
 ## Free-tier deployment (two-step)
 ```bash

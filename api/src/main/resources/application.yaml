@@ -24,8 +24,8 @@ spring:
       client:
         registration:
           google:
-            client-id: ${GOOGLE_CLIENT_ID}
-            client-secret: ${GOOGLE_CLIENT_SECRET}
+            client-id: ${GOOGLE_CLIENT_ID:dev-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:dev-google-client-secret}
             scope:
               - openid
               - email
@@ -39,7 +39,9 @@ app:
   brand-color: ${CAMPUS_BRAND_COLOR:#ac312e}
   support-email: ${SUPPORT_EMAIL:support@example.edu}
   auth:
-    allow-dev-bypass: ${ALLOW_DEV_BYPASS:false}
+    allow-dev-bypass: ${ALLOW_DEV_BYPASS:true}
+    dev-user-email: ${DEV_USER_EMAIL:dev@campuscommons.local}
+    dev-user-name: ${DEV_USER_NAME:CampusCommons Dev User}
 
 image:
   compression:
