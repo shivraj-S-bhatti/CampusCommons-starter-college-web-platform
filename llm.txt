@@ -1,0 +1,88 @@
+# 1) Project purpose
+CampusCommons Starter is a forkable campus marketplace baseline for students learning to own and ship a real product.
+
+# 2) Architecture map
+- web: React + Vite UI
+- api: Spring Boot REST + OAuth2 + JWT
+- db: Postgres (Docker Compose)
+- packages/common-utils: shared utility helpers
+- modules/optional-chat: disabled-by-default contracts
+- modules/optional-forum: disabled-by-default contracts
+- deploy: free-tier scripts and compose files
+
+# 3) Source-of-truth file index
+- web routes: web/src/app/App.tsx
+- web API client: web/src/features/marketplace/api/api.ts
+- API security: api/src/main/java/edu/umass/marketplace/common/security/SecurityConfig.java
+- OAuth success policy: api/src/main/java/edu/umass/marketplace/common/security/OAuth2LoginSuccessHandler.java
+- campus config endpoint: api/src/main/java/edu/umass/marketplace/marketplace/controller/CampusConfigController.java
+- listing endpoints: api/src/main/java/edu/umass/marketplace/marketplace/controller/ListingController.java
+- deploy env template: deploy/env.prod.example
+- deploy scripts: deploy/provision-free-tier.sh, deploy/deploy-free-tier.sh, deploy/check-env.sh
+
+# 4) API contracts summary
+- GET /health
+- GET /api/campus/config
+- GET /api/listings
+- GET /api/listings/{id}
+- POST /api/listings
+- PUT /api/listings/{id}
+- DELETE /api/listings/{id}
+- OAuth endpoints under /oauth2/** and callback redirect to /auth/success
+
+# 5) Env var matrix
+Auth:
+- GOOGLE_CLIENT_ID
+- GOOGLE_CLIENT_SECRET
+- ALLOWED_EMAIL_DOMAINS
+- FRONTEND_URL
+- JWT_SECRET
+- ALLOW_DEV_BYPASS (optional, default false)
+
+Database:
+- DATABASE_URL (optional single var)
+- or PROD_DB_URL + PROD_DB_USER + PROD_DB_PASSWORD (compose path)
+
+AWS/S3:
+- AWS_REGION
+- AWS_S3_BUCKET_NAME
+- AWS_ACCESS_KEY_ID
+- AWS_SECRET_ACCESS_KEY
+
+Campus:
+- CAMPUS_NAME
+- CAMPUS_BRAND_COLOR
+- SUPPORT_EMAIL
+
+# 6) Deploy workflow summary
+- copy deploy/env.prod.example to deploy/.env
+- run deploy/provision-free-tier.sh
+- run deploy/deploy-free-tier.sh
+- verify http://localhost:8080/health
+
+# 7) Extension module contracts
+- modules/optional-chat/contracts.ts defines chat message/thread contract types
+- modules/optional-forum/contracts.ts defines forum post/comment contract types
+- optional modules are not active in starter runtime
+
+# 8) Common pitfalls and debugging recipes
+Pitfall: OAuth login fails after Google redirect.
+- Check FRONTEND_URL and Google redirect URI alignment.
+
+Pitfall: allowed campus users blocked.
+- Check ALLOWED_EMAIL_DOMAINS exact domain values.
+
+Pitfall: web can’t reach API.
+- Check VITE_API_BASE_URL and API port 8080.
+
+Pitfall: deploy script fails env check.
+- Run: bash deploy/check-env.sh deploy/.env
+
+# 9) Definition-of-done checklist for agent PRs
+- API compile passes: mvn -q -DskipTests compile
+- API tests pass: mvn -q test
+- Web lint passes: npm run lint (in web)
+- Web build passes: npm run build (in web)
+- Common utils tests pass: npm run test --workspace @campuscommons/common-utils
+- Starter docs integrity passes: bash scripts/check-docs.sh
+- No baseline complexity increase without ADR update

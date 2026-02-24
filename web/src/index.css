@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 24% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 24% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 24% 14%;
+
+    --primary: 350 57% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 222 24% 14%;
+
+    --muted: 210 16% 93%;
+    --muted-foreground: 215 12% 46%;
+
+    --accent: 210 16% 90%;
+    --accent-foreground: 222 24% 14%;
+
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 18% 86%;
+    --input: 214 18% 86%;
+    --ring: 350 57% 42%;
+
+    --radius: 0.5rem;
+
+    --chart-1: 350 57% 42%;
+    --chart-2: 210 65% 42%;
+    --chart-3: 142 48% 40%;
+    --chart-4: 34 86% 46%;
+    --chart-5: 270 62% 52%;
+  }
+
+  .dark {
+    --background: 222 26% 8%;
+    --foreground: 210 24% 96%;
+
+    --card: 222 24% 12%;
+    --card-foreground: 210 24% 96%;
+
+    --popover: 222 24% 12%;
+    --popover-foreground: 210 24% 96%;
+
+    --primary: 350 57% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 20% 18%;
+    --secondary-foreground: 210 24% 96%;
+
+    --muted: 222 20% 16%;
+    --muted-foreground: 214 18% 70%;
+
+    --accent: 222 20% 20%;
+    --accent-foreground: 210 24% 96%;
+
+    --destructive: 0 68% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 16% 24%;
+    --input: 222 16% 24%;
+    --ring: 350 57% 48%;
+
+    --chart-1: 350 57% 56%;
+    --chart-2: 210 70% 62%;
+    --chart-3: 142 45% 52%;
+    --chart-4: 34 88% 58%;
+    --chart-5: 270 68% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

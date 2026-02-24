@@ -1,0 +1,26 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Java/Maven
+api/target/
+*.class
+
+# Web build outputs
+web/dist/
+web/node_modules/
+web/*.tsbuildinfo
+
+# Env / secrets
+.env
+.env.*
+deploy/.env
+api/.env
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Docker runtime volumes
+postgres_data/

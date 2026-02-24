@@ -1,0 +1,54 @@
+spring:
+  datasource:
+    url: ${PROD_DB_URL}
+    username: ${PROD_DB_USER}
+    password: ${PROD_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - email
+              - profile
+
+app:
+  jwt-secret: ${JWT_SECRET}
+  frontend-url: ${FRONTEND_URL}
+  allowed-email-domains: ${ALLOWED_EMAIL_DOMAINS}
+  campus-name: ${CAMPUS_NAME:CampusCommons}
+  brand-color: ${CAMPUS_BRAND_COLOR:#ac312e}
+  support-email: ${SUPPORT_EMAIL}
+  auth:
+    allow-dev-bypass: false
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+aws:
+  s3:
+    enabled: ${AWS_S3_ENABLED:true}
+    bucket-name: ${AWS_S3_BUCKET_NAME}
+    region: ${AWS_REGION:us-east-1}
+    access-key-id: ${AWS_ACCESS_KEY_ID}
+    secret-access-key: ${AWS_SECRET_ACCESS_KEY}
+
+image:
+  compression:
+    max-width: ${IMAGE_MAX_WIDTH:800}
+    max-height: ${IMAGE_MAX_HEIGHT:800}
+    quality: ${IMAGE_QUALITY:0.6}
+    max-size-kb: ${IMAGE_MAX_SIZE_KB:40}
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false

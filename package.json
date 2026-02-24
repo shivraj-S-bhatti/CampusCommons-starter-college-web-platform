@@ -1,0 +1,20 @@
+{
+  "name": "campuscommons-starter",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CampusCommons starter monorepo",
+  "workspaces": [
+    "web",
+    "packages/common-utils"
+  ],
+  "scripts": {
+    "web:dev": "npm run dev --workspace web",
+    "web:lint": "npm run lint --workspace web",
+    "web:build": "npm run build --workspace web",
+    "utils:test": "npm run test --workspace @campuscommons/common-utils",
+    "api:build": "cd api && mvn -q -DskipTests compile",
+    "api:test": "cd api && mvn -q test",
+    "ci:docs": "bash scripts/check-docs.sh",
+    "ci:smoke": "cp deploy/env.prod.example deploy/.env && docker compose -f deploy/docker-compose.prod.yml config >/dev/null && rm -f deploy/.env"
+  }
+}

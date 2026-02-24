@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16
+    container_name: campuscommons-db-dev
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-umarket}
+      POSTGRES_USER: ${POSTGRES_USER:-umarket}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-umarket}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-umarket} -d ${POSTGRES_DB:-umarket}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ../api
+      dockerfile: Dockerfile
+    container_name: campuscommons-api-dev
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      PROD_DB_URL: ${PROD_DB_URL:-jdbc:postgresql://db:5432/umarket}
+      PROD_DB_USER: ${PROD_DB_USER:-umarket}
+      PROD_DB_PASSWORD: ${PROD_DB_PASSWORD:-umarket}
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080}
+    container_name: campuscommons-web-dev
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
